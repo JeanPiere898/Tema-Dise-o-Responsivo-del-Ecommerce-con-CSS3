@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - Tienda Online de Tecnología</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="img/logo-techshop.png" alt="TechShop Logo" class="logo">
+                </a>
+            </div>
+            
+            <!-- Menú de Navegación -->
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="products.html"><i class="fas fa-shopping-bag"></i> Productos</a></li>
+                    <li><a href="#"><i class="fas fa-tag"></i> Ofertas</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> Nosotros</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contacto</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <a href="#" class="cart-icon" aria-label="Carrito de compras">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                    <a href="#" class="user-icon" aria-label="Mi cuenta">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tecnología al Mejor Precio</h1>
+            <p>Encuentra los mejores productos tecnológicos con envío gratuito y garantía extendida</p>
+            <a href="products.html" class="btn-primary">Ver Catálogo</a>
+        </div>
+        <div class="hero-image">
+            <img src="img/hero-banner.jpg" alt="Productos tecnológicos diversos">
+        </div>
+    </section>
+
+    <!-- Categorías Destacadas -->
+    <section class="categories">
+        <h2>Categorías Populares</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h3>Laptops</h3>
+                <p>Desde gaming hasta trabajo</p>
+                <a href="#" class="btn-secondary">Ver más</a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Smartphones</h3>
+                <p>Últimos modelos y accesorios</p>
+                <a href="#" class="btn-secondary">Ver más</a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-headphones"></i>
+                </div>
+                <h3>Audio</h3>
+                <p>Auriculares y altavoces</p>
+                <a href="#" class="btn-secondary">Ver más</a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>Gaming</h3>
+                <p>Consolas y periféricos</p>
+                <a href="#" class="btn-secondary">Ver más</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="featured-products">
+        <div class="section-header">
+            <h2>Productos Destacados</h2>
+            <a href="products.html" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="product-grid">
+            <!-- Producto 1 -->
+            <div class="product">
+                <div class="product-badge">Oferta</div>
+                <img src="img/products/laptop-gaming.jpg" alt="Laptop Gaming RTX 4060">
+                <h3>Laptop Gaming RTX 4060</h3>
+                <p class="product-description">Intel i7, 16GB RAM, 1TB SSD, 15.6"</p>
+                <div class="product-price">
+                    <span class="current-price">$9.910,00</span>
+                    <span class="old-price">$11.200,00</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(124)</span>
+                </div>
+                <button class="btn-add-to-cart">
+                    <i class="fas fa-cart-plus"></i> Añadir al carrito
+                </button>
+            </div>
+            
+            <!-- Producto 2 -->
+            <div class="product">
+                <div class="product-badge new">Nuevo</div>
+                <img src="img/products/smartphone-pro.jpg" alt="Smartphone Pro 256GB">
+                <h3>Smartphone Pro 256GB</h3>
+                <p class="product-description">Cámara 108MP, 8GB RAM, 5000mAh</p>
+                <div class="product-price">
+                    <span class="current-price">$9.912,00</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="rating-count">(89)</span>
+                </div>
+                <button class="btn-add-to-cart">
+                    <i class="fas fa-cart-plus"></i> Añadir al carrito
+                </button>
+            </div>
+            
+            <!-- Producto 3 -->
+            <div class="product">
+                <img src="img/products/headphones-wireless.jpg" alt="Auriculares Inalámbricos">
+                <h3>Auriculares Inalámbricos</h3>
+                <p class="product-description">Cancelación de ruido, 30h batería</p>
+                <div class="product-price">
+                    <span class="current-price">$9.914,00</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="rating-count">(256)</span>
+                </div>
+                <button class="btn-add-to-cart">
+                    <i class="fas fa-cart-plus"></i> Añadir al carrito
+                </button>
+            </div>
+            
+            <!-- Producto 4 -->
+            <div class="product">
+                <div class="product-badge">-15%</div>
+                <img src="img/products/smart-watch.jpg" alt="Smartwatch Deportivo">
+                <h3>Smartwatch Deportivo</h3>
+                <p class="product-description">GPS, monitor cardíaco, impermeable</p>
+                <div class="product-price">
+                    <span class="current-price">$8.425,00</span>
+                    <span class="old-price">$9.912,00</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="rating-count">(167)</span>
+                </div>
+                <button class="btn-add-to-cart">
+                    <i class="fas fa-cart-plus"></i> Añadir al carrito
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="benefits">
+        <h2>¿Por qué comprar en TechShop?</h2>
+        <div class="benefits-container">
+            <div class="benefit">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Envío Gratis</h3>
+                <p>En compras mayores a $50</p>
+            </div>
+            <div class="benefit">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Garantía Extendida</h3>
+                <p>Hasta 24 meses en todos los productos</p>
+            </div>
+            <div class="benefit">
+                <i class="fas fa-credit-card"></i>
+                <h3>Pago Seguro</h3>
+                <p>Protegido con encriptación SSL</p>
+            </div>
+            <div class="benefit">
+                <i class="fas fa-headset"></i>
+                <h3>Soporte 24/7</h3>
+                <p>Asistencia técnica permanente</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>TechShop</h3>
+                <p>Tu tienda de confianza para tecnología de última generación al mejor precio del mercado.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="products.html">Productos</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="#">Laptops</a></li>
+                    <li><a href="#">Smartphones</a></li>
+                    <li><a href="#">Tablets</a></li>
+                    <li><a href="#">Audio</a></li>
+                    <li><a href="#">Gaming</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Tecnología 123, Quito</p>
+                <p><i class="fas fa-phone"></i> (02) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@techshop.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechShop. Todos los derechos reservados. | 
+               <a href="#">Política de privacidad</a> | 
+               <a href="#">Términos y condiciones</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para funcionalidades básicas -->
+    <script>
+        // Menú móvil toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+        
+        // Actualizar contador del carrito
+        const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+        const cartCount = document.querySelector('.cart-count');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                
+                // Efecto visual
+                this.innerHTML = '<i class="fas fa-check"></i> Añadido';
+                this.classList.add('added');
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-cart-plus"></i> Añadir al carrito';
+                    this.classList.remove('added');
+                }, 1500);
+            });
+        });
+        
+        // Cerrar menú al hacer clic en un enlace (móvil)
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-menu').classList.remove('active');
+                document.querySelector('.menu-toggle').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

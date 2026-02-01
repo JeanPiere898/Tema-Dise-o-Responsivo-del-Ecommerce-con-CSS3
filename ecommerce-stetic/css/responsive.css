@@ -1,0 +1,221 @@
+/* ============================================
+   FASE 2: DISEÑO BASE CON FLEXBOX (Móvil First)
+   ============================================ */
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.product {
+    width: 90%;
+    max-width: 300px;
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* ============================================
+   FASE 5: DISEÑO MÓVIL (<768px) - Mobile First
+   ============================================ */
+
+@media (max-width: 767px) {
+    /* Menú vertical */
+    header nav {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 10px 0;
+    }
+    
+    header nav a {
+        padding: 8px;
+        font-size: 16px;
+    }
+    
+    /* Productos en una columna */
+    .product-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+    }
+    
+    .product {
+        width: 100%;
+        margin: 0 auto;
+    }
+    
+    /* Imágenes fluidas */
+    header img.logo {
+        width: 150px;
+        height: auto;
+    }
+    
+    /* Ajustes generales */
+    body {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+    
+    /* Evitar scroll horizontal */
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+}
+
+/* ============================================
+   FASE 4: DISEÑO PARA TABLETS (768–1023px)
+   ============================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* 2 columnas de productos */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 95%;
+        margin: 0 auto;
+        padding: 25px 0;
+    }
+    
+    /* Menú más amplio */
+    header nav {
+        justify-content: space-around;
+        padding: 15px;
+    }
+    
+    header nav a {
+        font-size: 18px;
+        padding: 10px 20px;
+    }
+    
+    /* Ajustes de fuentes */
+    h1, h2, h3 {
+        font-size: 1.4rem;
+    }
+    
+    /* Imágenes optimizadas */
+    .product img {
+        max-height: 250px;
+        object-fit: cover;
+    }
+    
+    /* Contenedores principales */
+    .container {
+        padding: 0 20px;
+    }
+}
+
+/* ============================================
+   FASE 3: DISEÑO PARA DESKTOP (≥1024px)
+   ============================================ */
+
+@media (min-width: 1024px) {
+    /* CSS Grid para 3 columnas */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+    
+    .product {
+        width: 100%;
+        transition: transform 0.3s ease;
+    }
+    
+    .product:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Menú horizontal completo */
+    header nav {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 20px;
+    }
+    
+    header nav a {
+        font-size: 18px;
+        padding: 10px 25px;
+    }
+    
+    /* Layout general */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+    
+    /* Imágenes optimizadas */
+    header img.logo {
+        width: 200px;
+    }
+}
+
+/* ============================================
+   AJUSTES GENERALES RESPONSIVOS
+   ============================================ */
+
+/* Imágenes fluidas para todos los dispositivos */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tipografía responsiva */
+html {
+    font-size: 16px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 17px;
+    }
+}
+
+@media (min-width: 1024px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+/* Contenedor principal responsivo */
+.main-container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Asegurar que no haya scroll horizontal */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+}

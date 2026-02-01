@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - TechShop | Tu Tienda de Tecnología</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="img/logo-techshop.png" alt="TechShop Logo" class="logo">
+                </a>
+            </div>
+            
+            <!-- Menú de Navegación -->
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="products.html" class="active"><i class="fas fa-shopping-bag"></i> Productos</a></li>
+                    <li><a href="#"><i class="fas fa-tag"></i> Ofertas</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> Nosotros</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contacto</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <a href="#" class="cart-icon" aria-label="Carrito de compras">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                    <a href="#" class="user-icon" aria-label="Mi cuenta">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="index.html">Inicio</a> <i class="fas fa-chevron-right"></i>
+        <span>Productos</span>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="products-page container">
+        <!-- Filtros y Búsqueda -->
+        <section class="products-filters">
+            <div class="filter-header">
+                <h1>Catálogo de Productos</h1>
+                <div class="products-count">
+                    <span id="total-products">12</span> productos encontrados
+                </div>
+            </div>
+            
+            <div class="filters-container">
+                <!-- Barra de búsqueda -->
+                <div class="search-box">
+                    <input type="text" id="product-search" placeholder="Buscar productos...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <!-- Filtros -->
+                <div class="filter-group">
+                    <h3><i class="fas fa-filter"></i> Filtros</h3>
+                    
+                    <div class="filter-category">
+                        <h4>Categorías</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="laptops" checked>
+                                <span class="checkmark"></span>
+                                Laptops
+                                <span class="filter-count">(4)</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="smartphones" checked>
+                                <span class="checkmark"></span>
+                                Smartphones
+                                <span class="filter-count">(4)</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="audio">
+                                <span class="checkmark"></span>
+                                Audio
+                                <span class="filter-count">(2)</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="gaming">
+                                <span class="checkmark"></span>
+                                Gaming
+                                <span class="filter-count">(2)</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-price">
+                        <h4>Rango de Precio</h4>
+                        <div class="price-range">
+                            <input type="range" id="price-slider" min="0" max="15000" value="15000" step="100">
+                            <div class="price-labels">
+                                <span>$0</span>
+                                <span id="max-price">$15,000</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-sort">
+                        <h4>Ordenar por</h4>
+                        <select id="sort-by">
+                            <option value="featured">Destacados</option>
+                            <option value="price-low">Precio: Menor a Mayor</option>
+                            <option value="price-high">Precio: Mayor a Menor</option>
+                            <option value="name">Nombre A-Z</option>
+                            <option value="rating">Mejor Valorados</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-apply-filters">
+                        <i class="fas fa-check"></i> Aplicar Filtros
+                    </button>
+                    <button class="btn-clear-filters">
+                        <i class="fas fa-times"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid de Productos -->
+        <section class="products-grid-section">
+            <div class="view-controls">
+                <div class="view-options">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+                <div class="products-display">
+                    Mostrando <span id="showing-count">12</span> de <span id="total-count">12</span> productos
+                </div>
+            </div>
+            
+            <!-- Grid de Productos - Responsive -->
+            <div class="product-grid">
+                <!-- Producto 1 -->
+                <div class="product" data-category="laptops" data-price="9910">
+                    <div class="product-badge">Oferta</div>
+                    <img src="img/products/laptop-gaming.jpg" alt="Laptop Gaming RTX 4060">
+                    <h3>Laptop Gaming RTX 4060</h3>
+                    <p class="product-description">Intel i7, 16GB RAM, 1TB SSD, pantalla 15.6" FHD 144Hz</p>
+                    <div class="product-price">
+                        <span class="current-price">$9.910,00</span>
+                        <span class="old-price">$11.200,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="rating-count">(124)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product" data-category="smartphones" data-price="9912">
+                    <div class="product-badge new">Nuevo</div>
+                    <img src="img/products/smartphone-pro.jpg" alt="Smartphone Pro 256GB">
+                    <h3>Smartphone Pro 256GB</h3>
+                    <p class="product-description">Cámara 108MP, 8GB RAM, batería 5000mAh, carga rápida 67W</p>
+                    <div class="product-price">
+                        <span class="current-price">$9.912,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="rating-count">(89)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="product" data-category="audio" data-price="9914">
+                    <img src="img/products/headphones-wireless.jpg" alt="Auriculares Inalámbricos">
+                    <h3>Auriculares Inalámbricos</h3>
+                    <p class="product-description">Cancelación activa de ruido, 30h batería, carga rápida, Bluetooth 5.3</p>
+                    <div class="product-price">
+                        <span class="current-price">$9.914,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="rating-count">(256)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="product" data-category="gaming" data-price="8425">
+                    <div class="product-badge">-15%</div>
+                    <img src="img/products/smart-watch.jpg" alt="Smartwatch Deportivo">
+                    <h3>Smartwatch Deportivo</h3>
+                    <p class="product-description">GPS integrado, monitor cardíaco, impermeable 5ATM, pantalla AMOLED</p>
+                    <div class="product-price">
+                        <span class="current-price">$8.425,00</span>
+                        <span class="old-price">$9.912,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="rating-count">(167)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 5 -->
+                <div class="product" data-category="laptops" data-price="11200">
+                    <div class="product-badge new">Nuevo</div>
+                    <img src="img/products/laptop-ultrabook.jpg" alt="Ultrabook Profesional">
+                    <h3>Ultrabook Profesional</h3>
+                    <p class="product-description">Intel i5, 8GB RAM, 512GB SSD, 13.3" 2K, peso 1.2kg</p>
+                    <div class="product-price">
+                        <span class="current-price">$11.200,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="rating-count">(78)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 6 -->
+                <div class="product" data-category="smartphones" data-price="8250">
+                    <div class="product-badge">Oferta</div>
+                    <img src="img/products/phone-midrange.jpg" alt="Smartphone Gama Media">
+                    <h3>Smartphone Gama Media</h3>
+                    <p class="product-description">Cámara 64MP, 6GB RAM, 128GB, pantalla 6.5" 90Hz</p>
+                    <div class="product-price">
+                        <span class="current-price">$8.250,00</span>
+                        <span class="old-price">$9.500,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <i class="far fa-star"></i>
+                        <span class="rating-count">(203)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 7 -->
+                <div class="product" data-category="audio" data-price="4500">
+                    <img src="img/products/speaker-bluetooth.jpg" alt="Altavoz Bluetooth">
+                    <h3>Altavoz Bluetooth Portátil</h3>
+                    <p class="product-description">360° sonido, 24h batería, resistencia al agua IPX7, luces RGB</p>
+                    <div class="product-price">
+                        <span class="current-price">$4.500,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="rating-count">(312)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 8 -->
+                <div class="product" data-category="gaming" data-price="13200">
+                    <div class="product-badge new">Nuevo</div>
+                    <img src="img/products/gaming-console.jpg" alt="Consola Gaming">
+                    <h3>Consola Gaming Next-Gen</h3>
+                    <p class="product-description">1TB SSD, 4K 120fps, Ray Tracing, incluye 2 controles</p>
+                    <div class="product-price">
+                        <span class="current-price">$13.200,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="rating-count">(145)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 9 -->
+                <div class="product" data-category="laptops" data-price="14500">
+                    <img src="img/products/laptop-2in1.jpg" alt="Laptop 2 en 1">
+                    <h3>Laptop 2 en 1 Convertible</h3>
+                    <p class="product-description">Pantalla táctil 14", lápiz digital incluido, 512GB SSD, Windows 11</p>
+                    <div class="product-price">
+                        <span class="current-price">$14.500,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="rating-count">(91)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 10 -->
+                <div class="product" data-category="smartphones" data-price="7600">
+                    <div class="product-badge">-20%</div>
+                    <img src="img/products/phone-budget.jpg" alt="Smartphone Económico">
+                    <h3>Smartphone Económico</h3>
+                    <p class="product-description">Pantalla 6.1", 128GB, cámara triple, batería 5000mAh</p>
+                    <div class="product-price">
+                        <span class="current-price">$7.600,00</span>
+                        <span class="old-price">$9.500,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <i class="far fa-star"></i>
+                        <span class="rating-count">(267)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 11 -->
+                <div class="product" data-category="laptops" data-price="9200">
+                    <img src="img/products/laptop-student.jpg" alt="Laptop para Estudiantes">
+                    <h3>Laptop para Estudiantes</h3>
+                    <p class="product-description">AMD Ryzen 5, 8GB RAM, 256GB SSD, 15.6" FHD, Windows 11</p>
+                    <div class="product-price">
+                        <span class="current-price">$9.200,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="rating-count">(189)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 12 -->
+                <div class="product" data-category="smartphones" data-price="10500">
+                    <div class="product-badge new">Nuevo</div>
+                    <img src="img/products/phone-flagship.jpg" alt="Smartphone Flagship">
+                    <h3>Smartphone Flagship</h3>
+                    <p class="product-description">Cámara 200MP, 12GB RAM, 512GB, pantalla 6.8" 120Hz</p>
+                    <div class="product-price">
+                        <span class="current-price">$10.500,00</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="rating-count">(56)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Añadir
+                        </button>
+                        <button class="btn-view-details">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Paginación -->
+            <div class="pagination">
+                <button class="page-btn disabled">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <span class="page-dots">...</span>
+                <button class="page-btn">5</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>TechShop</h3>
+                <p>Tu tienda de confianza para tecnología de última generación al mejor precio del mercado.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="products.html">Productos</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="#">Laptops</a></li>
+                    <li><a href="#">Smartphones</a></li>
+                    <li><a href="#">Tablets</a></li>
+                    <li><a href="#">Audio</a></li>
+                    <li><a href="#">Gaming</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Tecnología 123, Quito</p>
+                <p><i class="fas fa-phone"></i> (02) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@techshop.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechShop. Todos los derechos reservados. | 
+               <a href="#">Política de privacidad</a> | 
+               <a href="#">Términos y condiciones</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript específico para products.html -->
+    <script>
+        // Menú móvil toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+        
+        // Actualizar contador del carrito
+        const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+        const cartCount = document.querySelector('.cart-count');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                
+                // Efecto visual
+                this.innerHTML = '<i class="fas fa-check"></i> Añadido';
+                this.classList.add('added');
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-cart-plus"></i> Añadir';
+                    this.classList.remove('added');
+                }, 1500);
+            });
+        });
+        
+        // Control de vista (grid/list)
+        const viewButtons = document.querySelectorAll('.view-btn');
+        const productGrid = document.querySelector('.product-grid');
+        
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                viewButtons.forEach(btn => btn.classList.remove('active'));
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                // Cambiar vista
+                const viewType = this.getAttribute('data-view');
+                productGrid.className = 'product-grid ' + viewType + '-view';
+            });
+        });
+        
+        // Filtro de búsqueda
+        const searchInput = document.getElementById('product-search');
+        const products = document.querySelectorAll('.product');
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            let visibleCount = 0;
+            
+            products.forEach(product => {
+                const title = product.querySelector('h3').textContent.toLowerCase();
+                const description = product.querySelector('.product-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            // Actualizar contadores
+            document.getElementById('showing-count').textContent = visibleCount;
+            document.getElementById('total-products').textContent = visibleCount;
+        });
+        
+        // Control de slider de precio
+        const priceSlider = document.getElementById('price-slider');
+        const maxPriceLabel = document.getElementById('max-price');
+        
+        priceSlider.addEventListener('input', function() {
+            const maxPrice = parseInt(this.value);
+            maxPriceLabel.textContent = '$' + maxPrice.toLocaleString();
+            
+            // Filtrar productos por precio
+            let visibleCount = 0;
+            
+            products.forEach(product => {
+                const price = parseInt(product.getAttribute('data-price'));
+                
+                if (price <= maxPrice) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('showing-count').textContent = visibleCount;
+        });
+        
+        // Aplicar filtros de categoría
+        const applyFiltersBtn = document.querySelector('.btn-apply-filters');
+        const clearFiltersBtn = document.querySelector('.btn-clear-filters');
+        const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
+        
+        applyFiltersBtn.addEventListener('click', function() {
+            const selectedCategories = [];
+            categoryCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedCategories.push(checkbox.value);
+                }
+            });
+            
+            let visibleCount = 0;
+            
+            products.forEach(product => {
+                const category = product.getAttribute('data-category');
+                
+                if (selectedCategories.includes(category)) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('showing-count').textContent = visibleCount;
+            document.getElementById('total-products').textContent = visibleCount;
+        });
+        
+        clearFiltersBtn.addEventListener('click', function() {
+            // Marcar todas las categorías
+            categoryCheckboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            
+            // Restablecer slider de precio
+            priceSlider.value = 15000;
+            maxPriceLabel.textContent = '$15,000';
+            
+            // Mostrar todos los productos
+            products.forEach(product => {
+                product.style.display = 'block';
+            });
+            
+            // Restablecer contadores
+            const totalProducts = products.length;
+            document.getElementById('showing-count').textContent = totalProducts;
+            document.getElementById('total-products').textContent = totalProducts;
+        });
+        
+        // Ordenar productos
+        const sortSelect = document.getElementById('sort-by');
+        sortSelect.addEventListener('change', function() {
+            const sortValue = this.value;
+            const productArray = Array.from(products);
+            
+            productArray.sort((a, b) => {
+                switch(sortValue) {
+                    case 'price-low':
+                        return parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price'));
+                    case 'price-high':
+                        return parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price'));
+                    case 'name':
+                        return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);
+                    case 'rating':
+                        // Simular rating basado en número de reviews
+                        const ratingA = parseInt(a.querySelector('.rating-count').textContent.replace(/[()]/g, ''));
+                        const ratingB = parseInt(b.querySelector('.rating-count').textContent.replace(/[()]/g, ''));
+                        return ratingB - ratingA;
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Reordenar productos en el DOM
+            const productGridContainer = document.querySelector('.product-grid');
+            productArray.forEach(product => {
+                productGridContainer.appendChild(product);
+            });
+        });
+        
+        // Botones de ver detalles
+        const viewDetailsButtons = document.querySelectorAll('.btn-view-details');
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productTitle = this.closest('.product').querySelector('h3').textContent;
+                alert(`Viendo detalles de: ${productTitle}\n\nEsta funcionalidad abriría una página de detalle del producto en una implementación completa.`);
+            });
+        });
+        
+        // Paginación
+        const pageButtons = document.querySelectorAll('.page-btn:not(.disabled)');
+        pageButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.classList.contains('disabled')) return;
+                
+                // Remover active de todos
+                document.querySelectorAll('.page-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Agregar active al clickeado (si no es flecha)
+                if (!this.querySelector('i')) {
+                    this.classList.add('active');
+                }
+                
+                // Simular cambio de página
+                alert('Cambiando de página... En una implementación completa esto cargaría nuevos productos.');
+            });
+        });
+    </script>
+</body>
+</html>
