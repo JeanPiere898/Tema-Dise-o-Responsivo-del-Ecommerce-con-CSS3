@@ -52,3 +52,9 @@ Opción 1: Clonar repositorio
 bash
 git clone https://github.com/tu-usuario/techshop-ecommerce.git
 cd techshop-ecommerce
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2d1d43aa-1fe8-47d8-b498-e3d8213a9590" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/62d6957e-79e9-46fb-8a77-cd1e7055ac6f" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a5ebd825-1fa4-483e-8d14-299faa1f7606" />
+
+
